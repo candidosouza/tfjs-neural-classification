@@ -1,0 +1,22 @@
+services:
+  app:
+    image: node:22-bookworm-slim
+    container_name: node22-app
+    user: "1000:1000"
+    working_dir: /app
+    tty: true
+    stdin_open: true
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+    command: >
+      sh -c "
+      if [ -f package.json ]; then
+        npm install &&
+        tail -f /dev/null
+      else
+        echo 'package.json nao encontrado em /app. Adicione o projeto para iniciar a aplicacao.' &&
+        tail -f /dev/null
+      fi
+      "
